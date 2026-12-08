@@ -18,7 +18,7 @@ Commit: 325454d docs: add context.md and kanban plan for stage 0
 
 ## Stage 1 — Setup and types
 Output: Next.js project with `src/` layout, `Experience` interface, base folders
-Commit: pending
+Commit: 502980a chore: scaffold Next.js 16 project with src layout and Experience type
 
 ### To do
 
@@ -36,23 +36,23 @@ Output: `src/data/experiences.ts` with 100 experiences
 Commit: pending
 
 ### To do
-- [ ] T2.1 Generate 100 typed experiences — `experiences` is `Experience[]` with length 100
-- [ ] T2.2 Cover the five categories — Adventure, Culture, Food, Wellness and Nature each appear at least 10 times
-- [ ] T2.3 Vary destinations — at least 15 distinct "City, Country" values, each used at least once
-- [ ] T2.4 Validate data integrity — script checks unique ids, non-empty fields, price greater than 0, rating between 0 and 5
-- [ ] T2.5 Add local placeholders — one SVG per category in `public/` referenced by `imageUrl`
-- [ ] T2.6 Pass lint, tsc and build — all exit 0
 
 ### Doing
 
 ### Done
+- [x] T2.1 Generate 100 typed experiences — `experiences` is `Experience[]`; `node -e` import prints `length 100`; 7 sampled items read as real, distinct experiences (Bangkok palace walk, Adriatic sailing from Split, Dubrovnik sea kayak)
+- [x] T2.2 Cover the five categories — `npm run validate:data` prints Adventure 20, Culture 20, Food 20, Wellness 20, Nature 20
+- [x] T2.3 Vary destinations — validator prints 25 distinct "City, Country" values, 4 items each; Croatia has Split, Dubrovnik and Hvar (12 items); 2 titles contain "sail", 8 contain regex-special characters
+- [x] T2.4 Validate data integrity — `scripts/validate-experiences.ts` exits 0 on the real data; the agent's negative test on a broken copy (duplicate id, price 3800) exited 1 with 3 problems printed
+- [x] T2.5 Add local placeholders — `public/placeholders/{adventure,culture,food,wellness,nature}.svg` exist; every `imageUrl` is `/placeholders/<category>.svg` and the validator checks the file exists
+- [x] T2.6 Pass lint, tsc and build — `npm run lint` exit 0, `npx tsc --noEmit` exit 0, `npm run build` exit 0
 
 ## Stage 3 — Shell, Home, Profile and favorites state
 Output: layout with Navbar, `/`, `/profile`, favorites provider
 Commit: pending
 
 ### To do
-- [ ] T3.1 Favorites state at the shared level — `useState` of ids in a client provider in the layout, survives client-side route changes
+- [ ] T3.1 Favorites state at the shared level — `useState` of ids in a client provider mounted in the root layout; using the hook outside the provider throws; the toggle itself is proven in T4.1 when the heart exists
 - [ ] T3.2 Navbar on every page with active link style — `usePathname`, visible in all 5 routes
 - [ ] T3.3 Home with hero and button to `/experiences` — `<Link>` navigation
 - [ ] T3.4 Profile page with mock user and favorites count — count updates with favorites state
