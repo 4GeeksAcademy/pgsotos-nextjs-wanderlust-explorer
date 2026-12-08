@@ -33,7 +33,7 @@ Commit: 502980a chore: scaffold Next.js 16 project with src layout and Experienc
 
 ## Stage 2 — Dataset
 Output: `src/data/experiences.ts` with 100 experiences
-Commit: pending
+Commit: 3344492 feat: add 100-experience dataset with validation script and placeholders
 
 ### To do
 
@@ -52,15 +52,15 @@ Output: layout with Navbar, `/`, `/profile`, favorites provider
 Commit: pending
 
 ### To do
-- [ ] T3.1 Favorites state at the shared level — `useState` of ids in a client provider mounted in the root layout; using the hook outside the provider throws; the toggle itself is proven in T4.1 when the heart exists
-- [ ] T3.2 Navbar on every page with active link style — `usePathname`, visible in all 5 routes
-- [ ] T3.3 Home with hero and button to `/experiences` — `<Link>` navigation
-- [ ] T3.4 Profile page with mock user and favorites count — count updates with favorites state
-- [ ] T3.5 Lint, build and viewport check at 375/768/1280 — all exit 0, no horizontal overflow
 
 ### Doing
 
 ### Done
+- [x] T3.1 Favorites state at the shared level — `FavoritesProvider.tsx` holds `useState<string[]>` and is mounted in the server `layout.tsx`; `useFavorites` throws outside the provider; no localStorage or state library; the toggle itself is proven in T4.1 when the heart exists
+- [x] T3.2 Navbar on every page with active link style — `Navbar.tsx` uses `usePathname`, `aria-current="page"` only on the active link (checked on `/` and `/profile` at 375/768/1280), wrapped in `<Suspense>` for `cacheComponents`; Home to Profile to Home kept a `window` marker (no reload)
+- [x] T3.3 Home with hero and button to `/experiences` — `Hero.tsx` renders a `next/link` to `/experiences`; 375px screenshot reviewed; client-side behaviour of this click is not proven yet because the route does not exist (404 forces a full load), re-test in stage 4
+- [x] T3.4 Profile page with mock user and favorites count — `ProfileCard.tsx` (Alex Rivera, initials avatar) and `FavoritesSummary.tsx`; 375px screenshot shows "Saved favorites 0" and the Navbar badge 0
+- [x] T3.5 Lint, build and viewport check at 375/768/1280 — `npm run lint` exit 0, `npx tsc --noEmit` exit 0, `npm run build` exit 0 (`/` and `/profile` static); `scrollWidth` equals the viewport at 375/768/1280; one h1 per page; no casts, no `any`, no `style={{`, no `<a`; largest file 65 lines
 
 ## Stage 4 — Explorer: search and filters
 Output: `/experiences` with search, category and destination filters synced to the URL
