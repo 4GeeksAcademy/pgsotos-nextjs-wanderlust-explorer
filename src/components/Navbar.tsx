@@ -46,12 +46,15 @@ const Navbar = () => {
               >
                 {label}
                 {href === "/favorites" && (
-                  <span
-                    aria-label={`${favoriteIds.length} saved`}
-                    className="rounded-full bg-indigo-600 px-1.5 text-xs font-semibold text-white"
-                  >
-                    {favoriteIds.length}
-                  </span>
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="rounded-full bg-indigo-600 px-1.5 text-xs font-semibold text-white"
+                    >
+                      {favoriteIds.length}
+                    </span>
+                    <span className="sr-only">{favoriteIds.length} saved</span>
+                  </>
                 )}
               </Link>
             );

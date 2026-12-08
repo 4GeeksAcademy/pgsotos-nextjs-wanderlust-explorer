@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useFilters } from "@/hooks/useFilters";
 import ExperienceGrid from "@/components/ExperienceGrid";
@@ -19,11 +20,18 @@ const ExplorerView = () => {
     clear,
   } = useFilters();
   const { isFavorite, toggleFavorite } = useFavorites();
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // The "Clear filters" button unmounts, so hand focus to the search input.
+  const clearAndFocus = () => {
+    clear();
+    searchRef.current?.focus();
+  };
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4">
-        <SearchBar value={term} onChange={setTerm} />
+        <SearchBar ref={searchRef} value={term} onChange={setTerm} />
         <FilterBar
           category={category}
           destination={destination}
@@ -39,7 +47,7 @@ const ExplorerView = () => {
         experiences={results}
         isFavorite={isFavorite}
         onToggleFavorite={toggleFavorite}
-        onClearFilters={clear}
+        onClearFilters={clearAndFocus}
       />
     </div>
   );

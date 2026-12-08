@@ -1,6 +1,9 @@
 import type { Experience } from "@/types/experience";
 import ExperienceList from "@/components/ExperienceList";
 
+// Cards in the first row on xl screens; they are likely above the fold.
+const PRIORITY_CARD_COUNT = 4;
+
 type ExperienceGridProps = {
   experiences: Experience[];
   isFavorite: (id: string) => boolean;
@@ -36,6 +39,7 @@ const ExperienceGrid = ({
       experiences={experiences}
       isFavorite={isFavorite}
       onToggleFavorite={onToggleFavorite}
+      priorityCount={PRIORITY_CARD_COUNT}
     />
   );
 };

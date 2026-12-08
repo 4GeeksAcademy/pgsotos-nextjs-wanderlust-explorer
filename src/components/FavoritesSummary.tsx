@@ -17,7 +17,7 @@ const FavoritesSummary = () => {
         Saved favorites
       </h2>
       <p className="mt-2 text-4xl font-bold text-indigo-700">
-        <span>{favoriteIds.length}</span>
+        {favoriteIds.length}
       </p>
       <p className="mt-1 text-sm text-slate-500">
         Experiences you marked with a heart this session.

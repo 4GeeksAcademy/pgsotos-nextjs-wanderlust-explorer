@@ -82,7 +82,7 @@ Commit: b6ae58e feat: add experiences explorer with URL-synced search and filter
 
 ## Stage 5 — Detail and Favorites pages
 Output: `/experiences/[id]`, `/favorites`
-Commit: pending
+Commit: a48291f feat: add experience detail and favorites pages
 
 ### To do
 
@@ -101,15 +101,15 @@ Output: README with Design References, reviewed code
 Commit: pending
 
 ### To do
-- [ ] T6.1 README with `## Design References` — 2 to 3 real UIs with links and what inspired each
-- [ ] T6.2 Responsive and consistent across the 5 pages — 375/768/1280 screenshots reviewed
-- [ ] T6.3 Client-side navigation only — no `<a>` for internal routes, no full reload between the 5 routes
-- [ ] T6.4 No external state library — `package.json` has no Redux, Zustand or similar
-- [ ] T6.5 Run `code-reviewer` on the diff — no critical or high findings left
 
 ### Doing
 
 ### Done
+- [x] T6.1 README with `## Design References` — `README.md` section lists 3 real UIs with links and what inspired each (Airbnb Experiences, GetYourGuide, Airbnb); only pages actually viewed are cited, with the viewports stated (Viator, Klook and Tripadvisor returned HTTP 403 and were not used); the template README was replaced and the 5 unused starter SVGs removed
+- [x] T6.2 Responsive and consistent across the 5 pages — `w6.mjs` at 375/768/1280 on `/`, `/experiences`, `/experiences/7`, `/favorites`, `/profile`: `scrollWidth` equals the viewport and exactly one visible h1 in all 15 combinations; screenshots reviewed for home 375, explorer 768, profile 1280
+- [x] T6.3 Client-side navigation only — `grep '<a[ >]' src` finds none; a `window` marker survived hero to explorer, card to detail, Navbar to favorites, Navbar to profile and brand to home
+- [x] T6.4 No external state library — `package.json` dependencies are `next`, `react`, `react-dom` only; grep for redux, zustand, jotai, recoil, mobx and valtio finds nothing; no `localStorage` in `src`
+- [x] T6.5 Run `code-reviewer` on the diff — 0 critical, 0 high, 3 medium, 13 low; 12 of 12 checklist items PASS. Fixed: M1 (stale-write race, new `usePendingSearch.ts`), M2 (`useCallback`/`useMemo` in the provider, `memo` on the card; typing "sai" went from 588 to 10 card renders), L1, L2, L5, L6, L7, L9, L10 and L13 (`context.md`). Accepted and documented: M3 (back link drops filters), L3, L4, L11, L12. Lead re-check: `npm run lint`, `npx tsc --noEmit`, `npm run build` exit 0; regression scripts `explorer.mjs` 42 PASS, `detail.mjs` 52 PASS, `race.mjs` 17 PASS, 0 console errors; no `as`, `any`, `console.`, `eslint-disable`. Caveat: the M1 race could not be reproduced on the old code, so `race.mjs` guards against regressions but does not prove the original bug
 
 ## Stage 7 — Delivery
 Output: public repo with everything merged to `main`

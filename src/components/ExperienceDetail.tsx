@@ -15,7 +15,7 @@ const ExperienceDetail = ({ experience }: ExperienceDetailProps) => {
       <div className="relative overflow-hidden rounded-2xl border border-slate-200">
         <Image
           src={imageUrl}
-          alt={`${category} experience illustration`}
+          alt={`${title} in ${destination}`}
           width={1200}
           height={800}
           unoptimized

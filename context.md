@@ -47,3 +47,13 @@ A shared `Navbar` appears on every page and highlights the active link.
 - **`useSearchParams`:** components that read it are wrapped in `<Suspense>`, as Next.js 16 requires for the build to pass.
 - **Language:** the UI and docs are in English, except the empty-state message, which the assignment gives in Spanish.
 - **Out of scope:** persistence (`localStorage`), a real backend and deployment (Vercel is optional).
+
+## Implemented as (notes on the decisions above)
+
+- **Favorites hand-off:** the state is created once in `FavoritesProvider` and shared with Context. `ExplorerView` and `FavoritesView` read it and pass `isFavorite` and `onToggleFavorite` down as props through the list to `ExperienceCard` and `FavoriteButton`. The Navbar badge, the detail page toggle (`ExperienceActions`) and the profile summary read the context directly because they sit outside those views.
+- **Destination filter:** accepts a country or a city (`destination=Croatia` matches every Croatian city), because the PM's example URL uses a country.
+- **Invalid URL values:** an unknown category or destination is ignored by both the inputs and the results. The invalid parameter stays in the address bar until the next filter change.
+- **Detail page:** the document title comes from `generateMetadata`. "Back to experiences" links to `/experiences` without the previous filters.
+- **Unknown id:** `/experiences/999` renders a not-found view with HTTP status 200 (Cache Components streams the shell before `notFound()` runs).
+- **Effects:** `useEffect` is used in `useFilters` (debounced URL write and following external URL changes).
+- **Out of scope:** persistence of favorites (`localStorage`), a real 404 status for unknown ids and deployment.

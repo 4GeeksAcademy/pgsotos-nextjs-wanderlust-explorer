@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { experiences } from "@/data/experiences";
 import {
@@ -10,6 +10,7 @@ import {
   type DestinationOptions,
   type ExperienceFilters,
 } from "@/lib/filterExperiences";
+import { usePendingSearch } from "@/hooks/usePendingSearch";
 import type { Experience } from "@/types/experience";
 
 const SEARCH_DEBOUNCE_MS = 250;
@@ -44,8 +45,9 @@ export const useFilters = (): UseFiltersResult => {
 
   // Local state keeps typing instant; the URL only receives the debounced value.
   const [term, setTerm] = useState(urlSearch);
-  // Last search value written to (or read from) the URL.
-  const syncedSearch = useRef(urlSearch.trim());
+  // Search values this hook wrote to the URL that have not landed yet.
+  // The input follows the URL only for external changes (Back/Forward, links).
+  const { markWritten } = usePendingSearch(urlSearch, setTerm);
 
   const replaceUrl = useCallback(
     (next: ExperienceFilters) => {
@@ -61,22 +63,16 @@ export const useFilters = (): UseFiltersResult => {
     [pathname, router],
   );
 
-  // The input follows the URL when it changes externally (Back/Forward).
-  useEffect(() => {
-    if (urlSearch.trim() !== syncedSearch.current) setTerm(urlSearch);
-    syncedSearch.current = urlSearch.trim();
-  }, [urlSearch]);
-
   // Push the debounced term to the URL, only when it differs from it.
   useEffect(() => {
     const search = term.trim();
     if (search === urlSearch.trim()) return;
     const timeoutId = setTimeout(() => {
-      syncedSearch.current = search;
+      markWritten(search);
       replaceUrl({ search, category, destination });
     }, SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timeoutId);
-  }, [term, urlSearch, category, destination, replaceUrl]);
+  }, [term, urlSearch, category, destination, replaceUrl, markWritten]);
 
   const update = (patch: Partial<ExperienceFilters>) => {
     const next: ExperienceFilters = {
@@ -85,7 +81,7 @@ export const useFilters = (): UseFiltersResult => {
       destination,
       ...patch,
     };
-    syncedSearch.current = next.search;
+    if (next.search !== urlSearch.trim()) markWritten(next.search);
     replaceUrl(next);
   };
 

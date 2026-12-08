@@ -1,3 +1,4 @@
+import { memo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Experience } from "@/types/experience";
@@ -7,16 +8,16 @@ type ExperienceCardProps = {
   experience: Experience;
   isFavorite: boolean;
   onToggleFavorite: (id: string) => void;
-  /** Load the image eagerly (above-the-fold cards). */
-  eagerImage?: boolean;
+  /** Above-the-fold card: load its image eagerly with high fetch priority. */
+  priority?: boolean;
 };
 
-const ExperienceCard = ({
+const ExperienceCard = memo(function ExperienceCard({
   experience,
   isFavorite,
   onToggleFavorite,
-  eagerImage = false,
-}: ExperienceCardProps) => {
+  priority = false,
+}: ExperienceCardProps) {
   const { id, title, destination, category, rating, price, imageUrl } = experience;
 
   return (
@@ -27,11 +28,12 @@ const ExperienceCard = ({
       >
         <Image
           src={imageUrl}
-          alt={`${category} experience illustration`}
+          alt=""
           width={600}
           height={400}
           unoptimized
-          loading={eagerImage ? "eager" : "lazy"}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           className="aspect-[3/2] w-full object-cover"
         />
         <div className="flex flex-1 flex-col gap-2 p-4">
@@ -64,6 +66,6 @@ const ExperienceCard = ({
       />
     </article>
   );
-};
+});
 
 export default ExperienceCard;
