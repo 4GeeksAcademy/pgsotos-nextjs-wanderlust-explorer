@@ -5,7 +5,7 @@ Last updated: 2026-12-07
 
 ## Stage 0 — Repo and context
 Output: public repo, gitflow branches, `context.md`, `plans/wanderlust-explorer.md`
-Commit: pending
+Commit: 325454d docs: add context.md and kanban plan for stage 0
 
 ### To do
 
@@ -21,15 +21,15 @@ Output: Next.js project with `src/` layout, `Experience` interface, base folders
 Commit: pending
 
 ### To do
-- [ ] T1.1 Scaffold with `create-next-app` — TypeScript + Tailwind + ESLint + App Router + `--src-dir`, no starter template
-- [ ] T1.2 Verify the dev server — `npm run dev` serves `/` with HTTP 200 on localhost
-- [ ] T1.3 Create base folders — `src/app`, `src/components`, `src/hooks`, `src/data`, `src/types` exist
-- [ ] T1.4 Define `interface Experience` — `src/types/experience.ts` with id, title, description, category, destination, price, rating, imageUrl
-- [ ] T1.5 Pass lint and build — `npm run lint` and `npm run build` exit 0
 
 ### Doing
 
 ### Done
+- [x] T1.1 Scaffold with `create-next-app` — `create-next-app@16 --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm` run in a scratch dir (the tool rejects folders with `context.md`/`plans/`) and copied in; no starter template. next 16.5.1, react 19.3.1, tailwindcss 4.3.3; alias `@/*` maps to `./src/*`
+- [x] T1.2 Verify the dev server — `npm run dev -p 3100` returned HTTP 200 on `http://localhost:3100/`; process stopped by PID, port 3100 free
+- [x] T1.3 Create base folders — `ls -d src/app src/components src/hooks src/data src/types` lists all five (empty ones are not tracked by git until they get files)
+- [x] T1.4 Define `interface Experience` — `src/types/experience.ts` has the interface with 8 fields, `Category` union derived from the `CATEGORIES` tuple; `npx tsc --noEmit` exit 0
+- [x] T1.5 Pass lint and build — `npm run lint` exit 0, `npm run build` exit 0
 
 ## Stage 2 — Dataset
 Output: `src/data/experiences.ts` with 100 experiences
