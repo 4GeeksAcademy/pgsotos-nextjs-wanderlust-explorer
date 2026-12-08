@@ -64,7 +64,7 @@ Commit: fb1bef3 feat: add app shell with navbar, home, profile and favorites sta
 
 ## Stage 4 — Explorer: search and filters
 Output: `/experiences` with search, category and destination filters synced to the URL
-Commit: pending
+Commit: b6ae58e feat: add experiences explorer with URL-synced search and filters
 
 ### To do
 
@@ -85,16 +85,16 @@ Output: `/experiences/[id]`, `/favorites`
 Commit: pending
 
 ### To do
-- [ ] T5.1 Detail page reads the id from the URL — full content of the experience from the local dataset
-- [ ] T5.2 Unknown id handled — clear not-found view
-- [ ] T5.3 Update the document title on the detail page — `useEffect` with correct dependencies
-- [ ] T5.4 Favorites page — lists only favorited experiences, empty state when none
-- [ ] T5.5 Heart on detail and cards stays in sync — toggling in one place updates the other and the profile count
-- [ ] T5.6 Lint, build and viewport check — all exit 0
 
 ### Doing
 
 ### Done
+- [x] T5.1 Detail page reads the id from the URL — async `ExperienceDetailContent` awaits `params` inside `<Suspense>`; lead re-run of `detail.mjs`: 52 PASS, 0 FAIL; `/experiences/1` shows the dataset title, destination, `$38`, rating 4.6 and description; `generateStaticParams` prerenders 100 ids (build lists `/experiences/1`, `/experiences/2` and "+98 more paths")
+- [x] T5.2 Unknown id handled — `not-found.tsx` and `notFound()` render "Experience not found" with a link back (`/experiences/999` and `/abc` at 375/768/1280). Known limitation: `curl` returns HTTP 200, not 404, for unknown ids (`next start`, measured by the lead); with Cache Components `notFound()` runs after the shell is streamed, and `dynamicParams = false` is not available; a real 404 would need a `proxy.ts` rewrite, left out of scope
+- [x] T5.3 Set the document title on the detail page — `generateMetadata`; `document.title` is `Grand Palace and Wat Pho Early-Morning Walk | Wanderlust Explorer` and the meta description equals the dataset description
+- [x] T5.4 Favorites page — `FavoritesView.tsx` lists only favorited cards in the order added (cards 8, 3, 12 appear as 8, 3, 12, status "3 favorites"); `FavoritesEmpty.tsx` shows "You have no favorites yet" with a link to `/experiences`; 1280 screenshot reviewed
+- [x] T5.5 Heart on detail and cards stays in sync — `ExperienceActions.tsx` calls `useFavorites` and passes props down to `FavoriteButton`; detail heart gives badge 0 to 1, the card is pressed after client-side navigation, `/favorites` lists it, Profile shows 1; unfavorite on `/favorites` removes the card and the badge returns to 0
+- [x] T5.6 Lint, build and viewport check — `npm run lint`, `npx tsc --noEmit`, `npm run build` exit 0 (108 static pages); `scrollWidth` equals viewport at 375/768/1280; one visible h1 per page; Navbar `aria-current` correct on `/`, `/experiences`, `/experiences/5`, `/favorites`, `/profile` (direct and via client navigation); explorer regression 42 PASS and 0 console errors; no casts, `any`, `style={{`, `<a`, eslint-disable; largest new file 55 lines
 
 ## Stage 6 — Quality, README and review
 Output: README with Design References, reviewed code
