@@ -49,7 +49,7 @@ Commit: 3344492 feat: add 100-experience dataset with validation script and plac
 
 ## Stage 3 — Shell, Home, Profile and favorites state
 Output: layout with Navbar, `/`, `/profile`, favorites provider
-Commit: pending
+Commit: fb1bef3 feat: add app shell with navbar, home, profile and favorites state
 
 ### To do
 
@@ -67,18 +67,18 @@ Output: `/experiences` with search, category and destination filters synced to t
 Commit: pending
 
 ### To do
-- [ ] T4.1 `ExperienceCard` with heart toggle — heart reflects favorite state and toggles it
-- [ ] T4.2 `SearchBar` with case-insensitive regex on title — special characters escaped, `(` does not throw
-- [ ] T4.3 `FilterBar` with category and destination filters — independent and combinable with search
-- [ ] T4.4 Search and filters stored in the URL — `useSearchParams` + `usePathname`, query params update on change
-- [ ] T4.5 Inputs prefilled from the URL on load — `/experiences?search=...&category=...&destination=...` loads filtered
-- [ ] T4.6 Custom hook `useFilters` and `useEffect` — filtering logic in the hook, effect with correct dependencies
-- [ ] T4.7 Empty state "No se encontraron resultados" — shown when filters match nothing
-- [ ] T4.8 Lint, build and viewport check — all exit 0, `useSearchParams` wrapped in Suspense
 
 ### Doing
 
 ### Done
+- [x] T4.1 `ExperienceCard` with heart toggle — `ExperienceCard.tsx` + `FavoriteButton.tsx` (sibling of the link, `aria-pressed`, dynamic `aria-label`); lead re-run of `explorer.mjs`: heart flips only its card, Navbar badge 0 to 1 to 0, Profile shows 1 after client-side navigation, stays pressed on return, Space key toggles; favorites passed down as props from `ExplorerView`
+- [x] T4.2 `SearchBar` with case-insensitive regex on title — `escapeRegExp` + `filterExperiences` in `src/lib/filterExperiences.ts`; `?search=SAIL` and `?search=sail` both 2 results (expected 2), `?search=(` 5 (expected 5, no throw), `?search=%5B` 0 with empty state
+- [x] T4.3 `FilterBar` with category and destination filters — `?category=Adventure` 20, `?destination=Croatia` 12, `?destination=Split, Croatia` 4, `?category=Food&destination=Croatia` 2, all equal to counts computed from the dataset
+- [x] T4.4 Search and filters stored in the URL — `useFilters` reads with `useSearchParams` and writes with `router.replace` built from `usePathname`; typing is debounced to `?search=sail`, selects update the URL, empty params are omitted
+- [x] T4.5 Inputs prefilled from the URL on load — `?search=sail&category=Adventure&destination=Croatia` loads with all three inputs prefilled and "1 experience"; invalid `?category=Nope` and `?destination=Atlantis` ignored (100 cards, selects on All)
+- [x] T4.6 Custom hook `useFilters` and `useEffect` — `src/hooks/useFilters.ts` (113 lines, hook not component) with 2 effects, both with complete dependency arrays, timeout cleanup, no eslint-disable; Back restores inputs and results and the URL stays stable (no rewrite loop)
+- [x] T4.7 Empty state "No se encontraron resultados" — shown for `?search=%5B` and a no-match query; "Clear filters" resets inputs, results (100) and URL, also with typed text still pending
+- [x] T4.8 Lint, build and viewport check — `npm run lint`, `npx tsc --noEmit`, `npm run build` exit 0 (`/experiences` static, page wrapped in `<Suspense>`); 100 cards at 375/768/1280 in 1/2/4 columns, `scrollWidth` equals viewport, one h1; 36 PASS and 0 console errors in the lead re-run; 375 and 1280 screenshots reviewed; stage 3 carry-over T3.3 now proven: Home hero button reaches `/experiences` with the `window` marker intact
 
 ## Stage 5 — Detail and Favorites pages
 Output: `/experiences/[id]`, `/favorites`
